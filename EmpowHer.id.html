@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EmpowHer.id — You are heard. You are safe. You are not alone.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#C94F7C;--rose-light:#F4C0D1;--rose-pale:#FDE9F3;--rose-deep:#7E2249;--cream:#FDF8F5;--ink:#1A0E13;--muted:#7A5566;--sage:#5C7A5E;--sage-light:#EAF3DE;--font-display:'Playfair Display',Georgia,serif;--font-body:'DM Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--cream);color:var(--ink);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:rgba(253,248,245,0.92);backdrop-filter:blur(12px);border-bottom:.5px solid rgba(201,79,124,0.15)}
+.nav-logo{font-family:var(--font-display);font-size:20px;font-weight:500;color:var(--rose-deep);letter-spacing:-0.02em;cursor:pointer}
+.nav-logo span{color:var(--rose)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;cursor:pointer;transition:color .2s;padding-bottom:2px;border-bottom:1.5px solid transparent}
+.nav-links a:hover,.nav-links a.active{color:var(--rose);border-bottom-color:var(--rose)}
+.nav-cta{font-size:13px;font-weight:500;padding:9px 22px;border-radius:100px;background:var(--rose);color:#fff;border:none;cursor:pointer;transition:all .2s}
+.nav-cta:hover{background:var(--rose-deep);transform:translateY(-1px)}
+.page{display:none;animation:fadeUp .4s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.btn-primary{padding:13px 30px;border-radius:100px;background:var(--rose);color:#fff;font-family:var(--font-body);font-size:14px;font-weight:500;border:none;cursor:pointer;transition:all .2s;display:inline-block;text-decoration:none}
+.btn-primary:hover{background:var(--rose-deep);transform:translateY(-2px)}
+.btn-ghost{padding:13px 30px;border-radius:100px;background:transparent;color:var(--rose-deep);font-family:var(--font-body);font-size:14px;font-weight:500;border:1.5px solid var(--rose-light);cursor:pointer;transition:all .2s}
+.btn-ghost:hover{background:var(--rose-pale);border-color:var(--rose)}
+.btn-light{padding:14px 32px;border-radius:100px;background:#fff;color:var(--rose-deep);font-family:var(--font-body);font-size:14px;font-weight:500;border:none;cursor:pointer;transition:all .2s}
+.btn-light:hover{background:var(--rose-pale);transform:translateY(-2px)}
+.btn-outline-light{padding:14px 32px;border-radius:100px;background:transparent;color:#fff;font-family:var(--font-body);font-size:14px;font-weight:500;border:1.5px solid rgba(255,255,255,.3);cursor:pointer;transition:all .2s}
+.btn-outline-light:hover{border-color:rgba(255,255,255,.7)}
+.page-hero{padding:140px 80px 80px;position:relative;overflow:hidden}
+.page-hero-inner{max-width:640px}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--rose)}
+.page-hero h1{font-family:var(--font-display);font-size:52px;font-weight:400;line-height:1.15;color:var(--ink);letter-spacing:-.02em;margin-bottom:20px}
+.page-hero h1 em{font-style:italic;color:var(--rose)}
+.page-hero>div>p{font-size:16px;color:var(--muted);line-height:1.8;max-width:520px;margin-bottom:36px}
+
+/* HOME */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:80px;position:relative;overflow:hidden}
+.hero-bg-circle{position:absolute;border-radius:50%;pointer-events:none}
+.c1{width:600px;height:600px;background:radial-gradient(circle,rgba(201,79,124,.08) 0%,transparent 70%);top:-100px;right:-100px}
+.c2{width:400px;height:400px;background:radial-gradient(circle,rgba(196,149,74,.06) 0%,transparent 70%);bottom:0;left:100px}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 64px 80px 80px;position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:28px}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--rose)}
+.hero-greeting{font-family:var(--font-display);font-size:15px;font-style:italic;color:var(--muted);margin-bottom:12px}
+.hero-title{font-family:var(--font-display);font-size:56px;font-weight:400;line-height:1.1;color:var(--ink);letter-spacing:-.02em;margin-bottom:24px}
+.hero-title em{font-style:italic;color:var(--rose)}
+.hero-tagline{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.hero-desc{font-size:15px;line-height:1.8;color:var(--muted);max-width:420px;margin-bottom:44px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-right{display:flex;align-items:center;justify-content:center;position:relative;z-index:2;padding:80px 48px}
+.hero-visual{position:relative;width:380px;height:480px}
+.hero-card-main{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;background:#fff;border:.5px solid var(--rose-light);border-radius:24px;padding:32px;text-align:center;box-shadow:0 32px 64px rgba(201,79,124,.10);animation:floatY 6s ease-in-out infinite}
+.hero-card-icon{width:72px;height:72px;border-radius:50%;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px}
+.hero-card-main h3{font-family:var(--font-display);font-size:18px;color:var(--ink);margin-bottom:8px}
+.hero-card-main p{font-size:12px;color:var(--muted);line-height:1.7}
+.hero-float{position:absolute;background:#fff;border:.5px solid rgba(201,79,124,.2);border-radius:14px;padding:12px 16px;font-size:12px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.f1{top:30px;left:-10px;animation:floatY 5s ease-in-out infinite .5s}
+.f2{bottom:60px;right:-20px;animation:floatY 7s ease-in-out infinite 1s}
+.f3{top:200px;right:-40px;animation:floatY 5.5s ease-in-out infinite 1.5s}
+.float-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pillars-section{padding:80px}
+.section-header{text-align:center;margin-bottom:64px}
+.section-label{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:16px;padding:6px 18px;background:var(--rose-pale);border-radius:100px;border:.5px solid var(--rose-light)}
+.section-title{font-family:var(--font-display);font-size:38px;font-weight:400;line-height:1.25;color:var(--ink);letter-spacing:-.02em;margin-bottom:12px}
+.section-title em{font-style:italic;color:var(--rose)}
+.section-sub{font-size:15px;color:var(--muted);max-width:440px;margin:0 auto;line-height:1.8}
+.pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pillar-card{border-radius:24px;padding:40px 32px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;cursor:pointer}
+.pillar-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.10)}
+.p1{background:#fff;border:.5px solid var(--rose-light)}.p2{background:var(--rose);border:.5px solid var(--rose-deep)}.p3{background:var(--ink);border:.5px solid #2d1920}
+.pillar-num{font-family:var(--font-display);font-size:80px;opacity:.08;position:absolute;top:20px;right:24px;letter-spacing:-.04em;line-height:1}
+.p1 .pillar-num{color:var(--rose)}.p2 .pillar-num,.p3 .pillar-num{color:#fff}
+.pillar-badge{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:20px}
+.p1 .pillar-badge{background:var(--rose-pale);color:var(--rose-deep)}.p2 .pillar-badge{background:rgba(255,255,255,.2);color:#fff}.p3 .pillar-badge{background:rgba(255,255,255,.1);color:#e0c4cc}
+.pillar-icon-wrap{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-size:24px}
+.p1 .pillar-icon-wrap{background:var(--rose-pale)}.p2 .pillar-icon-wrap{background:rgba(255,255,255,.2)}.p3 .pillar-icon-wrap{background:rgba(255,255,255,.08)}
+.pillar-title{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;margin-bottom:12px}
+.p1 .pillar-title{color:var(--ink)}.p2 .pillar-title,.p3 .pillar-title{color:#fff}
+.pillar-desc{font-size:14px;line-height:1.8;margin-bottom:28px}
+.p1 .pillar-desc{color:var(--muted)}.p2 .pillar-desc{color:rgba(255,255,255,.8)}.p3 .pillar-desc{color:rgba(255,255,255,.55)}
+.pillar-cta{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer;transition:gap .2s}
+.pillar-cta:hover{gap:14px}
+.p1 .pillar-cta{color:var(--rose)}.p2 .pillar-cta{color:#fff}.p3 .pillar-cta{color:var(--rose-light)}
+.quote-strip{background:var(--rose);padding:64px 80px;text-align:center;position:relative;overflow:hidden}
+.quote-strip::before{content:'"';font-family:var(--font-display);font-size:400px;line-height:.8;color:rgba(255,255,255,.06);position:absolute;top:0;left:40px}
+.quote-strip blockquote{font-family:var(--font-display);font-size:30px;font-style:italic;color:#fff;max-width:680px;margin:0 auto 24px;line-height:1.4;position:relative;z-index:1}
+.quote-strip cite{font-size:13px;font-style:normal;color:rgba(255,255,255,.7);letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:1;display:block}
+.trust-section{padding:80px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.trust-left h2{font-family:var(--font-display);font-size:36px;font-weight:400;line-height:1.25;color:var(--ink);margin-bottom:20px}
+.trust-left h2 em{font-style:italic;color:var(--rose)}
+.trust-left>p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:36px}
+.trust-features{display:flex;flex-direction:column;gap:20px}
+.trust-feat{display:flex;align-items:flex-start;gap:16px}
+.trust-feat-icon{width:40px;height:40px;border-radius:10px;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.trust-feat-text h4{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.trust-feat-text p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.trust-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat-card{background:#fff;border:.5px solid rgba(201,79,124,.15);border-radius:20px;padding:28px 24px;text-align:center}
+.stat-card.accent{background:var(--rose-pale);border-color:var(--rose-light)}
+.stat-num{font-family:var(--font-display);font-size:42px;color:var(--rose);line-height:1;margin-bottom:8px}
+.stat-label{font-size:12px;color:var(--muted);line-height:1.5}
+.home-cta{margin:0 80px 80px;background:var(--ink);border-radius:32px;padding:80px;text-align:center;position:relative;overflow:hidden}
+.home-cta::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(201,79,124,.2) 0%,transparent 60%);pointer-events:none}
+.home-cta h2{font-family:var(--font-display);font-size:40px;font-weight:400;color:#fff;line-height:1.2;margin-bottom:16px;position:relative;z-index:1}
+.home-cta h2 em{font-style:italic;color:var(--rose-light)}
+.home-cta p{font-size:15px;color:rgba(255,255,255,.55);max-width:420px;margin:0 auto 36px;line-height:1.7;position:relative;z-index:1}
+.home-cta .actions{display:flex;gap:14px;justify-content:center;position:relative;z-index:1}
+
+/* ── EDUKASI ── */
+.edu-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;padding:0 80px}
+.filter-btn{font-size:13px;padding:8px 20px;border-radius:100px;border:.5px solid var(--rose-light);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--font-body);transition:all .2s}
+.filter-btn.active,.filter-btn:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.quiz-banner{margin:0 80px 36px;background:linear-gradient(135deg,var(--rose-pale),#fff);border:.5px solid var(--rose-light);border-radius:20px;padding:28px 36px;display:flex;align-items:center;justify-content:space-between}
+.quiz-banner-left h3{font-family:var(--font-display);font-size:22px;color:var(--ink);margin-bottom:6px}
+.quiz-banner-left p{font-size:13px;color:var(--muted)}
+.progress-bar{height:6px;background:rgba(201,79,124,.15);border-radius:100px;margin-top:12px;width:280px}
+.progress-fill{height:100%;background:var(--rose);border-radius:100px;width:25%}
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0 80px 40px}
+.edu-card{background:#fff;border:.5px solid rgba(201,79,124,.15);border-radius:20px;overflow:hidden;transition:all .25s;cursor:pointer}
+.edu-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(201,79,124,.10)}
+.edu-card-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;overflow:hidden}
+.edu-card-body{padding:20px}
+.edu-tag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:10px}
+.edu-card h3{font-family:var(--font-display);font-size:17px;color:var(--ink);margin-bottom:8px;line-height:1.4}
+.edu-card p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.edu-card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:.5px solid rgba(201,79,124,.1)}
+.edu-card-footer span{font-size:11px;color:var(--muted)}
+.edu-read-btn{font-size:12px;color:var(--rose);font-weight:500;cursor:pointer;transition:color .2s}
+.edu-read-btn:hover{color:var(--rose-deep)}
+.play-badge{position:absolute;width:48px;height:48px;background:rgba(0,0,0,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;backdrop-filter:blur(4px)}
+.yt-duration{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:500}
+.workshop-section{padding:0 80px 80px}
+.workshop-section h2{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--ink);margin-bottom:24px}
+.workshop-list{display:flex;flex-direction:column;gap:14px}
+.workshop-item{background:#fff;border:.5px solid rgba(201,79,124,.15);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:20px;transition:all .2s;cursor:pointer}
+.workshop-item:hover{border-color:var(--rose);transform:translateX(4px)}
+.ws-date-box{background:var(--rose-pale);border:.5px solid var(--rose-light);border-radius:12px;padding:10px 16px;text-align:center;min-width:64px}
+.ws-date-box .day{font-family:var(--font-display);font-size:24px;color:var(--rose);line-height:1}
+.ws-date-box .mon{font-size:11px;color:var(--rose-deep);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.ws-info{flex:1}
+.ws-info h4{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.ws-info span{font-size:12px;color:var(--muted)}
+.ws-badge{font-size:11px;padding:4px 12px;border-radius:100px;font-weight:500}
+
+/* MODAL OVERLAY */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(26,14,19,.7);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;border-radius:24px;max-width:720px;width:90%;max-height:88vh;overflow-y:auto;position:relative;animation:fadeUp .3s ease}
+.modal-close{position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:50%;border:.5px solid rgba(201,79,124,.2);background:#fff;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s;z-index:10}
+.modal-close:hover{background:var(--rose-pale);color:var(--rose)}
+
+/* ARTIKEL MODAL */
+.article-hero-img{width:100%;height:280px;object-fit:cover;border-radius:24px 24px 0 0}
+.article-hero-svg{width:100%;height:280px;background:linear-gradient(135deg,#FDE9F3,#f8d5e5);border-radius:24px 24px 0 0;display:flex;align-items:center;justify-content:center}
+.article-body{padding:36px 40px 40px}
+.article-tag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:100px;background:var(--rose-pale);color:var(--rose-deep);border:.5px solid var(--rose-light);margin-bottom:16px}
+.article-body h2{font-family:var(--font-display);font-size:28px;line-height:1.3;color:var(--ink);margin-bottom:20px}
+.article-body p{font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:16px}
+.article-body h3{font-family:var(--font-display);font-size:20px;color:var(--ink);margin:28px 0 12px}
+.article-body ul{padding-left:20px;margin-bottom:16px}
+.article-body ul li{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:6px}
+.article-callout{background:var(--rose-pale);border-left:3px solid var(--rose);border-radius:0 12px 12px 0;padding:16px 20px;margin:20px 0}
+.article-callout p{color:var(--rose-deep);font-size:14px;font-weight:500;margin:0}
+.article-footer-action{display:flex;gap:12px;margin-top:28px;padding-top:24px;border-top:.5px solid rgba(201,79,124,.12)}
+
+/* VIDEO MODAL */
+.video-list{padding:24px}
+.video-list h3{font-family:var(--font-display);font-size:22px;color:var(--ink);margin-bottom:20px}
+.yt-card{display:flex;gap:16px;padding:14px 0;border-bottom:.5px solid rgba(201,79,124,.1);cursor:pointer;transition:all .2s}
+.yt-card:last-child{border-bottom:none}
+.yt-card:hover{transform:translateX(4px)}
+.yt-thumb{width:160px;height:90px;border-radius:10px;position:relative;overflow:hidden;flex-shrink:0;background:#111}
+.yt-thumb img{width:100%;height:100%;object-fit:cover}
+.yt-thumb-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative}
+.yt-play{position:absolute;width:36px;height:36px;background:rgba(255,0,0,.85);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+.yt-dur{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.8);color:#fff;font-size:10px;padding:2px 5px;border-radius:3px;font-weight:500}
+.yt-info{flex:1}
+.yt-info h4{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px;line-height:1.4}
+.yt-info .ch{font-size:12px;color:var(--muted);margin-bottom:4px}
+.yt-info .meta{font-size:11px;color:#bba4ad}
+.yt-logo{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#ff0000;margin-bottom:8px}
+
+/* SOSMED MODAL */
+.sosmed-grid{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sosmed-grid h3{grid-column:1/-1;font-family:var(--font-display);font-size:22px;color:var(--ink);margin-bottom:8px}
+.sosmed-card{border-radius:16px;overflow:hidden;border:.5px solid rgba(201,79,124,.15);cursor:pointer;transition:all .2s;background:#fff}
+.sosmed-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(201,79,124,.12)}
+.sosmed-thumb{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sosmed-meta{padding:12px 14px}
+.sosmed-meta .platform{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.sosmed-meta h4{font-size:13px;font-weight:500;color:var(--ink);line-height:1.4;margin-bottom:4px}
+.sosmed-meta .views{font-size:11px;color:var(--muted)}
+.tiktok-badge{background:#000;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;display:inline-block}
+.ig-badge{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;display:inline-block}
+.play-overlay{position:absolute;width:44px;height:44px;background:rgba(0,0,0,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+
+/* KUIS MODAL */
+.quiz-modal{padding:36px 40px}
+.quiz-modal h2{font-family:var(--font-display);font-size:26px;color:var(--ink);margin-bottom:8px}
+.quiz-modal>p{font-size:14px;color:var(--muted);margin-bottom:28px}
+.quiz-progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+.quiz-step-bar{flex:1;height:6px;background:rgba(201,79,124,.1);border-radius:100px}
+.quiz-step-fill{height:100%;background:var(--rose);border-radius:100px;transition:width .4s ease}
+.quiz-q-num{font-size:11px;color:var(--muted)}
+.quiz-question{font-family:var(--font-display);font-size:20px;color:var(--ink);line-height:1.4;margin-bottom:24px}
+.quiz-options{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.quiz-opt{padding:14px 18px;border:.5px solid rgba(201,79,124,.2);border-radius:12px;font-size:14px;color:var(--ink);cursor:pointer;transition:all .2s;background:#fff;font-family:var(--font-body);text-align:left}
+.quiz-opt:hover{border-color:var(--rose);background:var(--rose-pale);color:var(--rose-deep)}
+.quiz-opt.selected{border-color:var(--rose);background:var(--rose-pale);color:var(--rose-deep);font-weight:500}
+.quiz-opt.correct{border-color:var(--sage);background:var(--sage-light);color:var(--sage)}
+.quiz-opt.wrong{border-color:#E24B4A;background:#FCEBEB;color:#A32D2D}
+.quiz-feedback{padding:14px 18px;border-radius:12px;font-size:14px;line-height:1.6;margin-bottom:20px;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:var(--sage-light);color:var(--sage);border:.5px solid rgba(92,122,94,.3)}
+.quiz-feedback.bad{background:#FCEBEB;color:#A32D2D;border:.5px solid rgba(226,75,74,.3)}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center}
+.quiz-result{text-align:center;padding:20px 0}
+.quiz-result .score{font-family:var(--font-display);font-size:64px;color:var(--rose);margin-bottom:8px}
+.quiz-result h3{font-family:var(--font-display);font-size:24px;color:var(--ink);margin-bottom:12px}
+.quiz-result p{font-size:14px;color:var(--muted);line-height:1.7;max-width:380px;margin:0 auto 24px}
+
+/* FORUM */
+.forum-layout{display:grid;grid-template-columns:1fr 320px;gap:32px;padding:0 80px 80px;align-items:start}
+.new-post-box{background:#fff;border:.5px solid var(--rose-light);border-radius:20px;padding:20px 24px;display:flex;align-items:center;gap:14px;margin-bottom:24px;cursor:pointer;transition:all .2s}
+.new-post-box:hover{border-color:var(--rose);box-shadow:0 4px 20px rgba(201,79,124,.08)}
+.new-post-avatar{width:40px;height:40px;border-radius:50%;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.new-post-placeholder{font-size:14px;color:#bba4ad;font-style:italic;flex:1}
+.anon-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--muted);background:var(--rose-pale);padding:4px 12px;border-radius:100px;border:.5px solid var(--rose-light)}
+.forum-tabs{display:flex;gap:0;margin-bottom:20px;border:.5px solid rgba(201,79,124,.15);border-radius:100px;overflow:hidden;background:#fff;width:fit-content}
+.ftab{font-size:13px;padding:9px 22px;cursor:pointer;color:var(--muted);transition:all .2s;border:none;background:transparent;font-family:var(--font-body)}
+.ftab.active{background:var(--rose);color:#fff}
+.forum-post{background:#fff;border:.5px solid rgba(201,79,124,.12);border-radius:20px;padding:24px;margin-bottom:16px;transition:all .2s}
+.forum-post:hover{border-color:rgba(201,79,124,.3)}
+.post-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.anon-id{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--rose-pale);padding:5px 14px;border-radius:100px;border:.5px solid var(--rose-light)}
+.post-time{font-size:11px;color:#bba4ad}
+.post-text{font-size:14px;line-height:1.8;color:var(--ink);margin-bottom:16px}
+.post-actions{display:flex;gap:10px}
+.post-act{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:6px 14px;border-radius:100px;border:.5px solid rgba(201,79,124,.15);cursor:pointer;transition:all .2s;background:transparent;font-family:var(--font-body)}
+.post-act:hover{background:var(--rose-pale);color:var(--rose);border-color:var(--rose-light)}
+.post-act.liked{background:var(--rose-pale);color:var(--rose);border-color:var(--rose-light)}
+.sidebar-card{background:#fff;border:.5px solid rgba(201,79,124,.15);border-radius:20px;padding:24px;margin-bottom:16px}
+.sidebar-card h3{font-family:var(--font-display);font-size:18px;color:var(--ink);margin-bottom:4px}
+.sidebar-card>p{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+.online-dot{width:8px;height:8px;border-radius:50%;background:var(--sage);display:inline-block;margin-right:4px}
+.live-btn{font-size:12px;padding:7px 18px;border-radius:100px;background:var(--rose);color:#fff;border:none;cursor:pointer;font-family:var(--font-body);transition:all .2s;width:100%}
+.live-btn:hover{background:var(--rose-deep)}
+.topic-list{list-style:none}
+.topic-list li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:.5px solid rgba(201,79,124,.08);cursor:pointer}
+.topic-list li:last-child{border-bottom:none}
+.topic-list li span:first-child{font-size:13px;color:var(--ink)}
+.topic-list li:hover span:first-child{color:var(--rose)}
+.topic-list li span:last-child{font-size:11px;color:var(--muted);background:var(--rose-pale);padding:2px 8px;border-radius:100px}
+.comments-section{margin-top:16px;padding-top:16px;border-top:.5px solid rgba(201,79,124,.1)}
+.comment{display:flex;gap:12px;margin-bottom:14px}
+.comment-avatar{width:32px;height:32px;border-radius:50%;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.comment-body{background:var(--rose-pale);border-radius:4px 14px 14px 14px;padding:10px 14px;flex:1}
+.comment-body .cid{font-size:11px;color:var(--rose-deep);font-weight:500;margin-bottom:4px}
+.comment-body p{font-size:13px;color:var(--ink);line-height:1.6}
+.comment-input{display:flex;gap:10px;align-items:center;margin-top:14px}
+.comment-input input{flex:1;border:.5px solid var(--rose-light);border-radius:100px;padding:10px 18px;font-size:13px;font-family:var(--font-body);color:var(--ink);background:#fff;outline:none}
+.comment-input button{width:36px;height:36px;border-radius:50%;background:var(--rose);border:none;cursor:pointer;color:#fff;font-size:15px;flex-shrink:0}
+
+/* KONSELING */
+.konseling-layout{display:grid;grid-template-columns:320px 1fr;gap:32px;padding:0 80px 40px;align-items:start}
+.konselor-card{background:#fff;border:.5px solid rgba(201,79,124,.15);border-radius:20px;padding:20px;cursor:pointer;transition:all .2s;margin-bottom:14px}
+.konselor-card:hover,.konselor-card.active{border-color:var(--rose);box-shadow:0 8px 24px rgba(201,79,124,.10)}
+.konselor-card.active{background:var(--rose-pale)}
+.k-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.k-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;flex-shrink:0}
+.k-info h4{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:2px}
+.k-info .role{font-size:12px;color:var(--muted)}
+.k-status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;margin-bottom:10px}
+.k-status.online{background:rgba(92,122,94,.1);color:var(--sage)}.k-status.busy{background:var(--rose-pale);color:var(--rose-deep)}
+.k-status-dot{width:6px;height:6px;border-radius:50%}
+.k-status.online .k-status-dot{background:var(--sage)}.k-status.busy .k-status-dot{background:var(--rose)}
+.k-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.k-tags{display:flex;gap:6px;flex-wrap:wrap}
+.k-tag{font-size:10px;padding:3px 10px;border-radius:100px;background:var(--rose-pale);color:var(--rose-deep);border:.5px solid var(--rose-light)}
+.chat-panel{background:#fff;border:.5px solid rgba(201,79,124,.15);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;height:580px}
+.chat-panel-header{padding:20px 24px;border-bottom:.5px solid rgba(201,79,124,.1);display:flex;align-items:center;justify-content:space-between}
+.chat-konselor-info{display:flex;align-items:center;gap:12px}
+.chat-konselor-info h4{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:2px}
+.chat-konselor-info span{font-size:12px;color:var(--sage)}
+.chat-action-btn{width:36px;height:36px;border-radius:50%;border:.5px solid rgba(201,79,124,.2);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s}
+.chat-action-btn:hover{background:var(--rose-pale)}
+.chat-messages{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+.msg-wrap{display:flex;gap:10px;align-items:flex-end}
+.msg-wrap.user{flex-direction:row-reverse}
+.msg-avatar-chat{width:32px;height:32px;border-radius:50%;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.msg-bubble{max-width:75%;padding:12px 16px;border-radius:18px;font-size:14px;line-height:1.6}
+.msg-bubble.konselor{background:var(--rose-pale);color:var(--ink);border-radius:4px 18px 18px 18px}
+.msg-bubble.user{background:var(--rose);color:#fff;border-radius:18px 4px 18px 18px}
+.msg-time{font-size:10px;color:#bba4ad;margin-top:4px;padding:0 4px}
+.chat-input-area{padding:16px 20px;border-top:.5px solid rgba(201,79,124,.1);display:flex;gap:10px;align-items:center}
+.chat-input-area input{flex:1;border:.5px solid var(--rose-light);border-radius:100px;padding:11px 20px;font-size:14px;font-family:var(--font-body);color:var(--ink);background:var(--cream);outline:none;transition:border-color .2s}
+.chat-input-area input:focus{border-color:var(--rose);background:#fff}
+.send-btn{width:42px;height:42px;border-radius:50%;background:var(--rose);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0;transition:all .2s}
+.send-btn:hover{background:var(--rose-deep);transform:scale(1.05)}
+.laporkan-resmi{margin:0 80px 80px;background:var(--ink);border-radius:24px;padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:40px;position:relative;overflow:hidden}
+.laporkan-resmi::after{content:'';position:absolute;right:0;top:0;bottom:0;width:300px;background:radial-gradient(ellipse at right,rgba(201,79,124,.15) 0%,transparent 70%);pointer-events:none}
+.laporkan-resmi-left h3{font-family:var(--font-display);font-size:26px;color:#fff;margin-bottom:8px}
+.laporkan-resmi-left h3 em{font-style:italic;color:var(--rose-light)}
+.laporkan-resmi-left p{font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;max-width:460px}
+.laporkan-resmi .actions{display:flex;gap:12px;flex-shrink:0}
+.btn-danger{padding:13px 28px;border-radius:100px;background:var(--rose);color:#fff;font-family:var(--font-body);font-size:14px;font-weight:500;border:none;cursor:pointer;transition:all .2s;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn-danger:hover{background:var(--rose-deep)}
+
+/* CALL CENTER MODAL */
+.call-modal{padding:40px;text-align:center}
+.call-icon{font-size:64px;margin-bottom:20px}
+.call-modal h2{font-family:var(--font-display);font-size:28px;color:var(--ink);margin-bottom:8px}
+.call-modal>p{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:32px;max-width:400px;margin-left:auto;margin-right:auto}
+.call-number{font-family:var(--font-display);font-size:72px;color:var(--rose);font-weight:400;letter-spacing:-.02em;margin-bottom:8px;line-height:1}
+.call-label{font-size:13px;color:var(--muted);margin-bottom:32px}
+.call-btn-big{display:inline-block;padding:16px 48px;border-radius:100px;background:var(--rose);color:#fff;font-size:18px;font-weight:500;text-decoration:none;font-family:var(--font-body);cursor:pointer;transition:all .2s;border:none;margin-bottom:16px}
+.call-btn-big:hover{background:var(--rose-deep);transform:translateY(-2px)}
+.call-agencies{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;text-align:left}
+.call-agency{background:var(--rose-pale);border:.5px solid var(--rose-light);border-radius:14px;padding:16px}
+.call-agency h4{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.call-agency p{font-size:12px;color:var(--muted);line-height:1.5}
+.call-agency .num{font-size:16px;font-weight:500;color:var(--rose);margin-top:6px}
+
+/* FOOTER */
+footer{background:var(--ink);padding:60px 80px 32px;border-top:.5px solid rgba(255,255,255,.07)}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand .logo{font-family:var(--font-display);font-size:22px;color:#fff;margin-bottom:12px}
+.footer-brand .logo span{color:var(--rose-light)}
+.footer-brand>p{font-size:13px;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:24px;max-width:240px}
+.footer-brand .tagline-footer{font-family:var(--font-display);font-size:14px;font-style:italic;color:var(--rose-light);opacity:.8}
+.footer-col h5{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.55);text-decoration:none;margin-bottom:10px;cursor:pointer;transition:color .2s}
+.footer-col a:hover{color:var(--rose-light)}
+.footer-bottom{border-top:.5px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.footer-bottom span{font-size:12px;color:rgba(255,255,255,.3)}
+.footer-bottom .heart span{color:var(--rose)}
+
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-left>*{animation:fadeUp .7s ease both}
+.hero-eyebrow{animation-delay:.1s}.hero-greeting{animation-delay:.2s}.hero-title{animation-delay:.3s}.hero-tagline{animation-delay:.4s}.hero-desc{animation-delay:.5s}.hero-actions{animation-delay:.6s}
+</style>
+</head>
+<body>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-artikel">
+  <div class="modal-box" style="max-width:680px">
+    <button class="modal-close" onclick="closeModal('modal-artikel')">✕</button>
+    <div class="article-hero-svg">
+      <svg width="400" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="100" r="90" fill="rgba(201,79,124,0.08)"/>
+        <circle cx="200" cy="100" r="65" fill="rgba(201,79,124,0.10)"/>
+        <!-- Silhouette figure (woman) -->
+        <ellipse cx="200" cy="62" rx="18" ry="20" fill="#C94F7C"/>
+        <path d="M178 92 C168 97 162 108 162 122 L162 158 C162 163 166 166 171 165 L175 163 L175 195 C175 200 179 204 184 204 L200 204 L216 204 C221 204 225 200 225 195 L225 163 L229 165 C234 166 238 163 238 158 L238 122 C238 108 232 97 222 92 Z" fill="#C94F7C"/>
+        <path d="M175 163 L155 132 C152 127 146 126 143 131 C140 136 141 142 146 145 L168 162 L175 168 Z" fill="#C94F7C"/>
+        <path d="M225 163 L245 132 C248 127 254 126 257 131 C260 136 259 142 254 145 L232 162 L225 168 Z" fill="#C94F7C"/>
+        <!-- Shield -->
+        <path d="M285 50 L315 50 L315 75 C315 88 300 95 300 95 C300 95 285 88 285 75 Z" fill="rgba(92,122,94,0.3)" stroke="#5C7A5E" stroke-width="1.5" fill-opacity="0.4"/>
+        <text x="299" y="76" text-anchor="middle" font-size="14" fill="#5C7A5E">✓</text>
+        <!-- Breaking chain on left -->
+        <circle cx="108" cy="85" r="8" fill="none" stroke="#C94F7C" stroke-width="2" opacity="0.5"/>
+        <circle cx="92" cy="85" r="8" fill="none" stroke="#C94F7C" stroke-width="2" opacity="0.5"/>
+        <line x1="100" y1="85" x2="107" y2="85" stroke="var(--cream)" stroke-width="3"/>
+        <text x="200" y="175" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#7E2249" font-style="italic">Kenali · Pahami · Lindungi Diri</text>
+      </svg>
+    </div>
+    <div class="article-body">
+      <div class="article-tag">Artikel Edukasi · 5 menit baca</div>
+      <h2>Kekerasan Terhadap Perempuan: Mengenali, Memahami, dan Melindungi Diri</h2>
+      <p>Kekerasan terhadap perempuan adalah setiap tindakan yang menyebabkan atau mungkin menyebabkan penderitaan fisik, seksual, atau psikologis terhadap perempuan. Ini bukan hanya soal memar dan luka yang terlihat — kekerasan hadir dalam banyak bentuk yang sering kali tidak kasat mata.</p>
+      <div class="article-callout"><p>💜 Penting untuk diketahui: Kekerasan BUKAN kesalahanmu. Tidak ada yang berhak menyakitimu, dalam bentuk apapun.</p></div>
+      <h3>Bentuk-bentuk kekerasan yang perlu kamu kenali</h3>
+      <ul>
+        <li><strong>Kekerasan fisik</strong> — memukul, menendang, mendorong, atau tindakan fisik yang menyakiti tubuh.</li>
+        <li><strong>Kekerasan psikologis/emosional</strong> — merendahkan, mengancam, mengendalikan, mengucilkan dari keluarga dan teman.</li>
+        <li><strong>Kekerasan seksual</strong> — segala bentuk paksaan atau tekanan dalam hubungan seksual tanpa persetujuan.</li>
+        <li><strong>Kekerasan ekonomi</strong> — mengontrol akses keuangan, melarang bekerja, atau mengelola uang milikmu.</li>
+        <li><strong>Stalking &amp; kekerasan digital</strong> — memata-matai, menyebarkan konten privat, atau pelecehan online.</li>
+      </ul>
+      <h3>Tanda-tanda yang perlu diwaspadai</h3>
+      <p>Kamu mungkin sedang mengalami kekerasan jika kamu merasa takut dengan pasangan atau orang dekatmu, sering disalahkan atas kesalahan yang bukan milikmu, dibatasi pergaulan dengan keluarga dan teman, atau merasa harus selalu "berjalan di atas telur" agar tidak memicu amarah seseorang.</p>
+      <h3>Langkah pertama yang bisa kamu ambil</h3>
+      <ul>
+        <li>Percayai perasaanmu — jika kamu merasa tidak aman, situasinya memang tidak aman.</li>
+        <li>Hubungi seseorang yang kamu percaya: teman, keluarga, atau konselor kami.</li>
+        <li>Hubungi hotline nasional di <strong>129</strong> (Kemensos) untuk bantuan darurat.</li>
+        <li>Dokumentasikan bukti jika memungkinkan dan aman untuk dilakukan.</li>
+      </ul>
+      <div class="article-footer-action">
+        <button class="btn-primary" onclick="closeModal('modal-artikel');showPage('konseling')">Hubungi Konselor</button>
+        <button class="btn-ghost" onclick="closeModal('modal-artikel');showPage('forum')">Bagikan Ceritamu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-video">
+  <div class="modal-box" style="max-width:680px">
+    <button class="modal-close" onclick="closeModal('modal-video')">✕</button>
+    <div class="video-list">
+      <div class="yt-logo">▶ YouTube</div>
+      <h3>Video edukasi tentang kekerasan terhadap perempuan</h3>
+      <div class="yt-card" onclick="window.open('https://www.youtube.com/results?search_query=kekerasan+terhadap+perempuan+edukasi','_blank')">
+        <div class="yt-thumb" style="background:linear-gradient(135deg,#8B1A4A,#C94F7C)">
+          <div class="yt-thumb-placeholder">📢</div>
+          <div class="yt-play">▶</div>
+          <div class="yt-dur">12:34</div>
+        </div>
+        <div class="yt-info">
+          <div class="yt-logo" style="font-size:10px;margin-bottom:6px">▶ YouTube</div>
+          <h4>Apa itu KDRT? Kenali Bentuk Kekerasan Dalam Rumah Tangga | Edukasi Hukum</h4>
+          <div class="ch">Hukum untuk Semua · 892K penonton</div>
+          <div class="meta">1,2 juta penayangan · 8 bulan lalu</div>
+        </div>
+      </div>
+      <div class="yt-card" onclick="window.open('https://www.youtube.com/results?search_query=consent+perempuan+indonesia','_blank')">
+        <div class="yt-thumb" style="background:linear-gradient(135deg,#2d4a8a,#4F8EF7)">
+          <div class="yt-thumb-placeholder">🎓</div>
+          <div class="yt-play">▶</div>
+          <div class="yt-dur">8:12</div>
+        </div>
+        <div class="yt-info">
+          <div class="yt-logo" style="font-size:10px;margin-bottom:6px">▶ YouTube</div>
+          <h4>Consent Itu Apa Sih? Pentingnya Persetujuan dalam Setiap Hubungan</h4>
+          <div class="ch">Sobat Sehat Indonesia · 445K penonton</div>
+          <div class="meta">890 ribu penayangan · 5 bulan lalu</div>
+        </div>
+      </div>
+      <div class="yt-card" onclick="window.open('https://www.youtube.com/results?search_query=trauma+bonding+kekerasan+perempuan','_blank')">
+        <div class="yt-thumb" style="background:linear-gradient(135deg,#4a2d6a,#9B59B6)">
+          <div class="yt-thumb-placeholder">🧠</div>
+          <div class="yt-play">▶</div>
+          <div class="yt-dur">15:07</div>
+        </div>
+        <div class="yt-info">
+          <div class="yt-logo" style="font-size:10px;margin-bottom:6px">▶ YouTube</div>
+          <h4>Trauma Bonding: Mengapa Sulit Lepas dari Hubungan yang Menyakitkan?</h4>
+          <div class="ch">Psikologi Indonesia · 623K penonton</div>
+          <div class="meta">1,5 juta penayangan · 1 tahun lalu</div>
+        </div>
+      </div>
+      <div class="yt-card" onclick="window.open('https://www.youtube.com/results?search_query=gaslighting+hubungan+toxic+indonesia','_blank')">
+        <div class="yt-thumb" style="background:linear-gradient(135deg,#5a3a1a,#C4954A)">
+          <div class="yt-thumb-placeholder">⚠️</div>
+          <div class="yt-play">▶</div>
+          <div class="yt-dur">10:45</div>
+        </div>
+        <div class="yt-info">
+          <div class="yt-logo" style="font-size:10px;margin-bottom:6px">▶ YouTube</div>
+          <h4>Gaslighting: Tanda-tanda Kamu Sedang Dimanipulasi dalam Hubungan</h4>
+          <div class="ch">Into The Light Indonesia</div>
+          <div class="meta">670 ribu penayangan · 7 bulan lalu</div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:16px;padding-top:16px;border-top:.5px solid rgba(201,79,124,.1)">Klik video untuk menonton di YouTube · Semua konten bersifat edukatif</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-sosmed">
+  <div class="modal-box" style="max-width:680px">
+    <button class="modal-close" onclick="closeModal('modal-sosmed')">✕</button>
+    <div class="sosmed-grid">
+      <h3>Konten edukasi di media sosial</h3>
+      <p style="grid-column:1/-1;font-size:13px;color:var(--muted);margin-bottom:16px">Klik untuk melihat konten serupa di TikTok & Instagram</p>
+      <div class="sosmed-card" onclick="window.open('https://www.tiktok.com/search?q=kekerasan+perempuan+edukasi','_blank')">
+        <div class="sosmed-thumb" style="background:linear-gradient(160deg,#111,#2d1020)">
+          <svg width="100%" height="100%" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="220" fill="#111"/>
+            <ellipse cx="100" cy="75" rx="22" ry="24" fill="#C94F7C"/>
+            <path d="M80 105 C72 109 68 118 68 130 L68 170 C68 175 72 178 77 177 L80 176 L80 200 C80 204 83 207 87 207 L100 207 L113 207 C117 207 120 204 120 200 L120 176 L123 177 C128 178 132 175 132 170 L132 130 C132 118 128 109 120 105 Z" fill="#C94F7C"/>
+            <text x="100" y="30" text-anchor="middle" font-size="11" fill="#fff" font-family="sans-serif" font-weight="bold">🛑 KENALI KDRT</text>
+            <text x="100" y="215" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.6)" font-family="sans-serif">#StopKekerasanPerempuan</text>
+            <circle cx="168" cy="130" r="16" fill="rgba(255,255,255,0.1)"/>
+            <text x="168" y="135" text-anchor="middle" font-size="16">♥</text>
+            <circle cx="168" cy="160" r="16" fill="rgba(255,255,255,0.1)"/>
+            <text x="168" y="165" text-anchor="middle" font-size="14">↗</text>
+          </svg>
+          <div class="play-overlay">▶</div>
+        </div>
+        <div class="sosmed-meta">
+          <div class="platform"><div class="tiktok-badge">TikTok</div></div>
+          <h4>5 Tanda Kekerasan dalam Pacaran yang Sering Diabaikan</h4>
+          <div class="views">2,4 juta penayangan · #StopKDRT</div>
+        </div>
+      </div>
+      <div class="sosmed-card" onclick="window.open('https://www.instagram.com/explore/tags/stopkekerasanperempuan/','_blank')">
+        <div class="sosmed-thumb" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)">
+          <svg width="100%" height="100%" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="220" fill="url(#iggrad)"/>
+            <defs><linearGradient id="iggrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#833ab4"/><stop offset="50%" stop-color="#fd1d1d"/><stop offset="100%" stop-color="#fcb045"/></linearGradient></defs>
+            <rect x="30" y="25" width="140" height="170" rx="12" fill="rgba(255,255,255,0.12)"/>
+            <text x="100" y="65" text-anchor="middle" font-size="28" fill="#fff">🚫</text>
+            <text x="100" y="95" text-anchor="middle" font-size="11" fill="#fff" font-family="sans-serif" font-weight="bold">HAK PEREMPUAN</text>
+            <line x1="55" y1="105" x2="145" y2="105" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
+            <text x="100" y="125" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.85)" font-family="sans-serif">Tidak ada yang berhak</text>
+            <text x="100" y="140" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.85)" font-family="sans-serif">menyakitimu.</text>
+            <text x="100" y="165" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.7)" font-family="sans-serif">#HakPerempuan #EmpowHer</text>
+          </svg>
+          <div class="play-overlay" style="background:rgba(255,255,255,0.2)">📷</div>
+        </div>
+        <div class="sosmed-meta">
+          <div class="platform"><div class="ig-badge">Instagram</div></div>
+          <h4>Infografis: Hak Dasarmu sebagai Perempuan — Jangan Biarkan Dilanggar</h4>
+          <div class="views">48K likes · @komnas.perempuan</div>
+        </div>
+      </div>
+      <div class="sosmed-card" onclick="window.open('https://www.tiktok.com/search?q=cara+keluar+hubungan+toxic','_blank')">
+        <div class="sosmed-thumb" style="background:linear-gradient(160deg,#0d1b2a,#1b3a5c)">
+          <svg width="100%" height="100%" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="220" fill="#0d1b2a"/>
+            <text x="100" y="80" text-anchor="middle" font-size="36">💪</text>
+            <text x="100" y="110" text-anchor="middle" font-size="11" fill="#4F8EF7" font-family="sans-serif" font-weight="bold">CARA KELUAR</text>
+            <text x="100" y="128" text-anchor="middle" font-size="11" fill="#fff" font-family="sans-serif" font-weight="bold">DARI SITUASI BERBAHAYA</text>
+            <text x="100" y="152" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.6)" font-family="sans-serif">#SafetyFirst #Perempuan</text>
+            <circle cx="168" cy="130" r="16" fill="rgba(255,255,255,0.08)"/>
+            <text x="168" y="135" text-anchor="middle" font-size="16">♥</text>
+          </svg>
+          <div class="play-overlay">▶</div>
+        </div>
+        <div class="sosmed-meta">
+          <div class="platform"><div class="tiktok-badge">TikTok</div></div>
+          <h4>Cara Aman Keluar dari Hubungan atau Situasi yang Berbahaya</h4>
+          <div class="views">1,8 juta penayangan · #SafetyPlan</div>
+        </div>
+      </div>
+      <div class="sosmed-card" onclick="window.open('https://www.instagram.com/explore/tags/perempuanindonesia/','_blank')">
+        <div class="sosmed-thumb" style="background:linear-gradient(135deg,#1a0e13,#4a1528)">
+          <svg width="100%" height="100%" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="220" fill="#1a0e13"/>
+            <ellipse cx="100" cy="65" rx="18" ry="20" fill="#F4C0D1"/>
+            <path d="M83 90 C75 94 71 103 71 115 L71 148 L129 148 L129 115 C129 103 125 94 117 90 Z" fill="#F4C0D1"/>
+            <path d="M95 148 L95 175" stroke="#F4C0D1" stroke-width="12" stroke-linecap="round"/>
+            <path d="M85 190 L115 190" stroke="#F4C0D1" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="100" cy="40" r="6" fill="#C94F7C"/>
+            <line x1="100" y1="30" x2="100" y2="14" stroke="#C94F7C" stroke-width="2"/>
+            <circle cx="100" cy="14" r="3" fill="#C94F7C"/>
+            <text x="100" y="205" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.5)" font-family="sans-serif">#PerempuanBerdaya #EmpowHer</text>
+          </svg>
+          <div class="play-overlay" style="background:rgba(255,255,255,0.15)">📷</div>
+        </div>
+        <div class="sosmed-meta">
+          <div class="platform"><div class="ig-badge">Instagram</div></div>
+          <h4>Perempuan Berdaya: Cerita Inspiratif Survivor yang Bangkit Kembali</h4>
+          <div class="views">92K likes · @yayasan.pulih</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-kuis">
+  <div class="modal-box" style="max-width:580px">
+    <button class="modal-close" onclick="closeModal('modal-kuis')">✕</button>
+    <div class="quiz-modal">
+      <div class="article-tag">Kuis Mini · 6 pertanyaan</div>
+      <h2>Uji pemahamanmu tentang kekerasan terhadap perempuan</h2>
+      <p>Jawab 6 pertanyaan singkat — tentang pengenalan, pencegahan, dan tindakan yang tepat.</p>
+      <div class="quiz-progress-wrap">
+        <div class="quiz-step-bar"><div class="quiz-step-fill" id="quiz-fill" style="width:0%"></div></div>
+        <div class="quiz-q-num" id="quiz-num">0 / 6</div>
+      </div>
+      <div id="quiz-area"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-call">
+  <div class="modal-box" style="max-width:580px">
+    <button class="modal-close" onclick="closeModal('modal-call')">✕</button>
+    <div class="call-modal">
+      <div class="call-icon">🆘</div>
+      <h2>Pelaporan Resmi &amp; Bantuan Darurat</h2>
+      <p>Jika kamu atau seseorang yang kamu kenal membutuhkan bantuan segera, hubungi hotline nasional kami. Layanan tersedia 24 jam, gratis, dan rahasia.</p>
+      <div class="call-number">129</div>
+      <div class="call-label">Hotline Kementerian Sosial RI · 24 jam · Gratis</div>
+      <a href="tel:129" class="call-btn-big">📞 Hubungi 129 Sekarang</a>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:24px">Atau tekan untuk menghubungi via telepon</p>
+      <div class="call-agencies">
+        <div class="call-agency">
+          <h4>Komnas Perempuan</h4>
+          <p>Komisi Nasional Anti Kekerasan terhadap Perempuan</p>
+          <div class="num">021-3903243</div>
+        </div>
+        <div class="call-agency">
+          <h4>P2TP2A</h4>
+          <p>Pusat Pelayanan Terpadu Pemberdayaan Perempuan &amp; Anak</p>
+          <div class="num">1500-454</div>
+        </div>
+        <div class="call-agency">
+          <h4>SAPA 129</h4>
+          <p>Layanan Sahabat Perempuan dan Anak Kemensos RI</p>
+          <div class="num">129</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Empow<span>Her</span>.id</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Beranda</a></li>
+    <li><a onclick="showPage('edukasi')" id="nav-edukasi">Edukasi</a></li>
+    <li><a onclick="showPage('forum')" id="nav-forum">Forum</a></li>
+    <li><a onclick="showPage('konseling')" id="nav-konseling">Konseling</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('konseling')">Cari Bantuan</button>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg-circle c1"></div><div class="hero-bg-circle c2"></div>
+    <div class="hero-left">
+      <div class="hero-eyebrow">Ruang aman untuk perempuan Indonesia</div>
+      <p class="hero-greeting">Welcome, Perempuan Hebat!</p>
+      <h1 class="hero-title">Kamu tidak<br><em>sendirian.</em></h1>
+      <p class="hero-tagline">You are heard. You are safe. You are not alone.</p>
+      <p class="hero-desc">EmpowHer.id adalah ruang aman untukmu. Kami ada untuk menemani setiap langkahmu, melalui edukasi, dukungan, dan konseling yang kamu butuhkan.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('konseling')">Temukan Dukungan</button>
+        <button class="btn-ghost" onclick="showPage('forum')">Ceritakan Kisahmu</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="hero-card-main">
+          <div class="hero-card-icon">💜</div>
+          <h3 style="font-family:var(--font-display);font-size:18px;color:var(--ink);margin-bottom:8px">Kamu didengar</h3>
+          <p style="font-size:12px;color:var(--muted);line-height:1.7">Setiap cerita dan perasaanmu sangat berarti. Kami di sini untuk mendengarkan tanpa menghakimi.</p>
+        </div>
+        <div class="hero-float f1"><div class="float-dot" style="background:#C94F7C"></div><span style="font-size:12px;color:#1A0E13;font-weight:500">Konselor online</span></div>
+        <div class="hero-float f2"><div class="float-dot" style="background:#5C7A5E"></div><span style="font-size:12px;color:#1A0E13;font-weight:500">Anonim &amp; aman</span></div>
+        <div class="hero-float f3"><span style="font-size:11px;color:#7A5566">💬 Forum aktif</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="pillars-section">
+    <div class="section-header">
+      <div class="section-label">Tiga pilar utama</div>
+      <h2 class="section-title">Kami hadir di setiap <em>langkahmu</em></h2>
+      <p class="section-sub">Dari belajar hingga berbagi, dari berbagi hingga mendapat bantuan nyata.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card p1" onclick="showPage('edukasi')"><div class="pillar-num">01</div><div class="pillar-badge">Preventif</div><div class="pillar-icon-wrap">📚</div><h3 class="pillar-title">Edukasi &amp; Kesadaran</h3><p class="pillar-desc">Belajar mengenali kekerasan terhadap perempuan, memahami hakmu, dan mengetahui langkah yang bisa diambil untuk menjaga diri tetap aman.</p><div class="pillar-cta">Mulai belajar <span>→</span></div></div>
+      <div class="pillar-card p2" onclick="showPage('forum')"><div class="pillar-num">02</div><div class="pillar-badge">Responsif</div><div class="pillar-icon-wrap">🗣️</div><h3 class="pillar-title">Forum &amp; Berbagi Cerita</h3><p class="pillar-desc">Bagikan ceritamu dengan perempuan hebat lainnya. Setiap cerita penting dan pantas didengar. Kamu tidak akan sendirian di sini.</p><div class="pillar-cta">Bagikan ceritamu <span>→</span></div></div>
+      <div class="pillar-card p3" onclick="showPage('konseling')"><div class="pillar-num">03</div><div class="pillar-badge">Solutif</div><div class="pillar-icon-wrap">🤝</div><h3 class="pillar-title">Konseling &amp; Pendamping</h3><p class="pillar-desc">Ingin ngobrol langsung? Terhubung dengan konselor terpercaya yang siap mendengarkan, memahami, dan membantumu menemukan jalan keluar.</p><div class="pillar-cta">Cari pendamping <span>→</span></div></div>
+    </div>
+  </section>
+  <div class="quote-strip"><blockquote>"Keberanian bukan berarti tidak takut — keberanian adalah memilih untuk melangkah meskipun kamu takut."</blockquote><cite>— EmpowHer.id, untuk setiap perempuan Indonesia</cite></div>
+  <section class="trust-section">
+    <div class="trust-left">
+      <h2>Kami membangun <em>kepercayaan</em>, bukan sekadar platform</h2>
+      <p>EmpowHer.id hadir dengan pendekatan yang hangat, empatik, dan profesional. Setiap fitur dirancang agar kamu merasa aman, didengar, dan berdaya.</p>
+      <div class="trust-features">
+        <div class="trust-feat"><div class="trust-feat-icon">🔒</div><div class="trust-feat-text"><h4>Identitas terlindungi</h4><p>Forum anonim dan sesi konseling privat — ceritamu adalah milikmu.</p></div></div>
+        <div class="trust-feat"><div class="trust-feat-icon">🎓</div><div class="trust-feat-text"><h4>Konselor terlatih</h4><p>Mahasiswa psikologi dan konselor berpengalaman yang siap mendampingi.</p></div></div>
+        <div class="trust-feat"><div class="trust-feat-icon">⚡</div><div class="trust-feat-text"><h4>Respons cepat</h4><p>Chat langsung tersedia setiap hari. Bantuan ada saat kamu membutuhkan.</p></div></div>
+        <div class="trust-feat"><div class="trust-feat-icon">📋</div><div class="trust-feat-text"><h4>Jalur pelaporan resmi</h4><p>Kami bantu menghubungkan ke Komnas Perempuan, P2TP2A, dan pihak berwenang.</p></div></div>
+      </div>
+    </div>
+    <div class="trust-right">
+      <div class="trust-stats-grid">
+        <div class="stat-card accent"><div class="stat-num">100%</div><div class="stat-label">Anonim &amp; Rahasia</div></div>
+        <div class="stat-card"><div class="stat-num">24/7</div><div class="stat-label">Forum aktif tersedia</div></div>
+        <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Pilar layanan terintegrasi</div></div>
+        <div class="stat-card accent"><div class="stat-num">0</div><div class="stat-label">Biaya untuk memulai</div></div>
+      </div>
+    </div>
+  </section>
+  <div class="home-cta">
+    <h2>Siap mengambil langkah<br><em>pertamamu?</em></h2>
+    <p>Bergabung dengan ribuan perempuan Indonesia yang sudah menemukan dukungan, pengetahuan, dan kekuatan di EmpowHer.id.</p>
+    <div class="actions">
+      <button class="btn-light" onclick="showPage('konseling')">Mulai Sekarang</button>
+      <button class="btn-outline-light" onclick="showPage('edukasi')">Pelajari Lebih Lanjut</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDUKASI -->
+<div id="page-edukasi" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,var(--rose-pale) 0%,var(--cream) 60%)">
+    <div style="position:absolute;right:80px;top:50%;transform:translateY(-50%);font-size:120px;opacity:.15">📚</div>
+    <div class="page-hero-inner">
+      <div class="eyebrow">Pilar 01 · Preventif</div>
+      <h1>Belajar, <em>pahami,</em><br>lindungi dirimu</h1>
+      <p>Edukasi adalah langkah pertama menuju keamanan. Temukan artikel, video, dan kuis yang dirancang untuk membantu kamu mengenali hak-hakmu.</p>
+      <div style="display:flex;gap:12px"><button class="btn-primary">Mulai Belajar</button><button class="btn-ghost" onclick="showPage('forum')">Pergi ke Forum</button></div>
+    </div>
+  </div>
+  <div class="edu-filters">
+    <button class="filter-btn active" onclick="setFilter(this,'semua')">Semua</button>
+    <button class="filter-btn" onclick="setFilter(this,'artikel');openModal('modal-artikel')">📄 Artikel</button>
+    <button class="filter-btn" onclick="setFilter(this,'video');openModal('modal-video')">▶ Video pendek</button>
+    <button class="filter-btn" onclick="setFilter(this,'kuis');startKuis()">🎯 Kuis mini</button>
+    <button class="filter-btn" onclick="setFilter(this,'sosmed');openModal('modal-sosmed')">📲 Konten sosmed</button>
+    <button class="filter-btn" onclick="setFilter(this,'workshop')">🏛 Workshop</button>
+  </div>
+  <div class="quiz-banner">
+    <div class="quiz-banner-left">
+      <h3>🎯 Progres kuis literasimu</h3>
+      <p>Selesaikan kuis dan dapatkan sertifikat literasi keselamatan perempuan</p>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+      <p style="font-size:11px;color:var(--muted);margin-top:6px">2 dari 8 kuis selesai</p>
+    </div>
+    <button class="btn-primary" onclick="startKuis()">Lanjutkan Kuis</button>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card" onclick="openModal('modal-artikel')">
+      <div class="edu-card-thumb" style="background:#FDE9F3">📖</div>
+      <div class="edu-card-body">
+        <div class="edu-tag" style="background:#FDE9F3;color:#7E2249">Artikel · 5 menit</div>
+        <h3>Apa itu kekerasan berbasis gender? Kenali tanda-tandanya</h3>
+        <p>Panduan memahami berbagai bentuk KBG dan cara melindungi diri dari situasi berbahaya.</p>
+        <div class="edu-card-footer"><span>👁 1.2k dibaca</span><div class="edu-read-btn">Baca sekarang →</div></div>
+      </div>
+    </div>
+    <div class="edu-card" onclick="openModal('modal-video')">
+      <div class="edu-card-thumb" style="background:#EAF3DE;position:relative">
+        <div style="font-size:36px">🎥</div>
+        <div class="play-badge">▶</div>
+        <div class="yt-duration">3:24</div>
+      </div>
+      <div class="edu-card-body">
+        <div class="edu-tag" style="background:#EAF3DE;color:#3B6D11">Video pendek</div>
+        <h3>Consent itu apa sih? Penjelasan singkat dan jelas untuk semua</h3>
+        <p>Pahami makna persetujuan dalam hubungan yang sehat dan apa yang tidak termasuk di dalamnya.</p>
+        <div class="edu-card-footer"><span>👁 876 ditonton</span><div class="edu-read-btn">Tonton →</div></div>
+      </div>
+    </div>
+    <div class="edu-card" onclick="openModal('modal-sosmed')">
+      <div class="edu-card-thumb" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);position:relative">
+        <div style="font-size:36px">📲</div>
+        <div class="play-overlay" style="background:rgba(0,0,0,.4)">📷</div>
+      </div>
+      <div class="edu-card-body">
+        <div class="edu-tag" style="background:#E6F1FB;color:#185FA5">Konten sosmed</div>
+        <h3>5 hak dasar perempuan yang sering tidak diketahui — infografis</h3>
+        <p>Bagikan ke story-mu dan bantu lebih banyak perempuan tahu hak-hak mereka.</p>
+        <div class="edu-card-footer"><span>🔁 3.4k dibagikan</span><div class="edu-read-btn">Lihat konten →</div></div>
+      </div>
+    </div>
+    <div class="edu-card" onclick="openModal('modal-artikel')">
+      <div class="edu-card-thumb" style="background:#FAEEDA">🧠</div>
+      <div class="edu-card-body">
+        <div class="edu-tag" style="background:#FAEEDA;color:#854F0B">Artikel · 8 menit</div>
+        <h3>Trauma bonding: mengapa sulit pergi dari hubungan yang menyakitkan</h3>
+        <p>Memahami pola psikologis yang membuat korban bertahan dan bagaimana keluar dari siklus ini.</p>
+        <div class="edu-card-footer"><span>👁 2.1k dibaca</span><div class="edu-read-btn">Baca sekarang →</div></div>
+      </div>
+    </div>
+    <div class="edu-card" onclick="startKuis()">
+      <div class="edu-card-thumb" style="background:#FDE9F3">🎯</div>
+      <div class="edu-card-body">
+        <div class="edu-tag" style="background:#FDE9F3;color:#7E2249">Kuis mini · 6 soal</div>
+        <h3>Seberapa baik kamu mengenal kekerasan terhadap perempuan?</h3>
+        <p>6 pertanyaan singkat tentang pengenalan, pencegahan, dan tindakan yang tepat.</p>
+        <div class="edu-card-footer"><span>⭐ 4.8/5 rating</span><div class="edu-read-btn">Ikuti kuis →</div></div>
+      </div>
+    </div>
+    <div class="edu-card" onclick="openModal('modal-video')">
+      <div class="edu-card-thumb" style="background:#EAF3DE;position:relative">
+        <div style="font-size:36px">🎬</div>
+        <div class="play-badge">▶</div>
+        <div class="yt-duration">4:10</div>
+      </div>
+      <div class="edu-card-body">
+        <div class="edu-tag" style="background:#EAF3DE;color:#3B6D11">Video pendek</div>
+        <h3>Gaslighting dalam hubungan: cara mengenali dan menghadapinya</h3>
+        <p>Tanda-tanda kamu sedang mengalami manipulasi emosional dan langkah pertama yang bisa diambil.</p>
+        <div class="edu-card-footer"><span>👁 1.5k ditonton</span><div class="edu-read-btn">Tonton →</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="workshop-section">
+    <h2>Workshop &amp; sosialisasi mendatang</h2>
+    <div class="workshop-list">
+      <div class="workshop-item"><div class="ws-date-box"><div class="day">10</div><div class="mon">Mei</div></div><div class="ws-info"><h4>Sosialisasi Posko Desa Tigaraksa — Mengenal KDRT</h4><span>📍 Tangerang, Banten · Pukul 09.00 WIB · Gratis</span></div><span class="ws-badge" style="background:var(--sage-light);color:var(--sage)">Gratis</span><button class="btn-primary" style="font-size:12px;padding:8px 20px">Daftar</button></div>
+      <div class="workshop-item"><div class="ws-date-box"><div class="day">17</div><div class="mon">Mei</div></div><div class="ws-info"><h4>Workshop Online: Self-advocacy untuk Perempuan Muda</h4><span>💻 Zoom · Pukul 13.00 WIB · Gratis</span></div><span class="ws-badge" style="background:var(--sage-light);color:var(--sage)">Gratis</span><button class="btn-primary" style="font-size:12px;padding:8px 20px">Daftar</button></div>
+      <div class="workshop-item"><div class="ws-date-box"><div class="day">24</div><div class="mon">Mei</div></div><div class="ws-info"><h4>Posko Desa Serpong Utara — Hak Hukum Perempuan</h4><span>📍 Tangerang Selatan · Pukul 10.00 WIB · Gratis</span></div><span class="ws-badge" style="background:var(--sage-light);color:var(--sage)">Gratis</span><button class="btn-primary" style="font-size:12px;padding:8px 20px">Daftar</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- FORUM -->
+<div id="page-forum" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,#fff5f9 0%,var(--cream) 60%)">
+    <div style="position:absolute;right:80px;top:50%;transform:translateY(-50%);font-size:120px;opacity:.12">🗣️</div>
+    <div class="page-hero-inner">
+      <div class="eyebrow">Pilar 02 · Responsif</div>
+      <h1>Setiap cerita<br><em>berharga.</em></h1>
+      <p>Bagikan pengalamanmu secara anonim, temukan kekuatan bersama, dan tahu bahwa banyak perempuan lain merasakan hal yang sama. Kamu tidak sendirian.</p>
+      <div style="display:flex;gap:12px;align-items:center"><button class="btn-primary">Bagikan Cerita</button><div class="anon-chip">🔒 100% anonim dan aman</div></div>
+    </div>
+  </div>
+  <div class="forum-layout">
+    <div class="forum-main">
+      <div class="new-post-box"><div class="new-post-avatar">✍️</div><div class="new-post-placeholder">Ceritakan pengalamanmu secara anonim...</div><div class="anon-chip">🔒 Anonim</div></div>
+      <div class="forum-tabs"><button class="ftab active">Terbaru</button><button class="ftab">Terpopuler</button><button class="ftab">Perlu Dukungan</button></div>
+      <div class="forum-post">
+        <div class="post-header"><div class="anon-id">🔒 Anonim #A-4821</div><span class="post-time">2 jam lalu</span></div>
+        <p class="post-text">Sudah 2 tahun saya berdiam. Baru sekarang saya sadar bahwa apa yang saya alami termasuk kekerasan psikologis. Saya takut tidak ada yang percaya, tapi di sini saya memberanikan diri berbagi. Terima kasih sudah ada...</p>
+        <div class="post-actions"><button class="post-act liked" onclick="toggleLike(this)">💜 Mendukungmu (48)</button><button class="post-act" onclick="toggleComments(this)">💬 Komentar (12)</button><button class="post-act">🔖 Simpan</button></div>
+        <div class="comments-section" style="display:none"><div class="comment"><div class="comment-avatar">💜</div><div class="comment-body"><div class="cid">Anonim #B-1102</div><p>Kamu sangat berani. Terima kasih sudah berbagi. Kami di sini bersamamu. 🌸</p></div></div><div class="comment-input"><div class="comment-avatar" style="background:var(--rose-pale)">✍️</div><input type="text" placeholder="Tulis dukunganmu secara anonim..."><button>→</button></div></div>
+      </div>
+      <div class="forum-post">
+        <div class="post-header"><div class="anon-id">🔒 Anonim #B-2203</div><span class="post-time">5 jam lalu</span></div>
+        <p class="post-text">Saya sudah mencoba bilang ke keluarga tapi tidak dipercaya. Apakah ada yang pernah merasakan hal serupa? Bagaimana kalian bisa keluar dari situasi itu? Saya benar-benar tidak tahu harus mulai dari mana.</p>
+        <div class="post-actions"><button class="post-act" onclick="toggleLike(this)">💜 Mendukungmu (73)</button><button class="post-act" onclick="toggleComments(this)">💬 Komentar (31)</button><button class="post-act">🔖 Simpan</button></div>
+        <div class="comments-section" style="display:none"><div class="comment"><div class="comment-avatar">💜</div><div class="comment-body"><div class="cid">Anonim #C-4401</div><p>Saya pernah di posisi yang sama. Langkah pertama saya adalah menghubungi konselor di platform ini. Mereka sangat membantu. Kamu bisa!</p></div></div><div class="comment-input"><div class="comment-avatar" style="background:var(--rose-pale)">✍️</div><input type="text" placeholder="Tulis dukunganmu secara anonim..."><button>→</button></div></div>
+      </div>
+      <div class="forum-post">
+        <div class="post-header"><div class="anon-id">🔒 Anonim #C-0917</div><span class="post-time">1 hari lalu</span></div>
+        <p class="post-text">Terima kasih untuk platform ini. Saya tidak sendirian ternyata. Membaca cerita orang lain membuat saya lebih kuat untuk mengambil langkah. Kemarin saya akhirnya menghubungi konselor.</p>
+        <div class="post-actions"><button class="post-act liked" onclick="toggleLike(this)">💜 Mendukungmu (109)</button><button class="post-act" onclick="toggleComments(this)">💬 Komentar (7)</button><button class="post-act">🔖 Simpan</button></div>
+        <div class="comments-section" style="display:none"><div class="comment-input"><div class="comment-avatar" style="background:var(--rose-pale)">✍️</div><input type="text" placeholder="Tulis dukunganmu secara anonim..."><button>→</button></div></div>
+      </div>
+    </div>
+    <div class="forum-sidebar">
+      <div class="sidebar-card"><h3>Konsultasi awal</h3><p>Butuh bicara langsung sekarang? Admin kami siap mendengarkan.</p><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><span><span class="online-dot"></span><span style="font-size:13px;color:var(--sage)">Admin online</span></span><span style="font-size:11px;color:var(--muted)">&lt;5 menit</span></div><button class="live-btn" onclick="showPage('konseling')">💬 Mulai Live Chat</button></div>
+      <div class="sidebar-card"><h3>Topik populer</h3><p>Cerita yang banyak dibicarakan minggu ini</p><ul class="topic-list"><li><span>Kekerasan dalam rumah tangga</span><span>284</span></li><li><span>Hubungan toxic</span><span>197</span></li><li><span>Trauma &amp; pemulihan</span><span>163</span></li><li><span>Hak perempuan</span><span>98</span></li><li><span>Jalur pelaporan</span><span>74</span></li></ul></div>
+      <div class="sidebar-card" style="background:var(--rose);border-color:var(--rose-deep)"><h3 style="color:#fff;margin-bottom:8px">Butuh bantuan segera?</h3><p style="color:rgba(255,255,255,.8);margin-bottom:16px;font-size:13px">Konselor terlatih siap mendampingimu sekarang.</p><button class="btn-light" style="width:100%;font-size:13px" onclick="showPage('konseling')">Hubungi Konselor →</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- KONSELING -->
+<div id="page-konseling" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,#f0f5ff 0%,var(--cream) 60%)">
+    <div style="position:absolute;right:80px;top:50%;transform:translateY(-50%);font-size:120px;opacity:.12">🤝</div>
+    <div class="page-hero-inner">
+      <div class="eyebrow">Pilar 03 · Solutif</div>
+      <h1>Konselor kami<br>siap <em>mendengarmu.</em></h1>
+      <p>Ingin ngobrol langsung? Terhubung dengan konselor terpercaya yang siap mendengarkan, memahami, dan membantumu menemukan jalan keluar.</p>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="anon-chip" style="background:rgba(92,122,94,.1);border-color:rgba(92,122,94,.3);color:var(--sage)"><span style="width:8px;height:8px;border-radius:50%;background:var(--sage);display:inline-block"></span> 3 konselor online sekarang</div><div class="anon-chip">🔒 Rahasia &amp; aman</div></div>
+    </div>
+  </div>
+  <div class="konseling-layout">
+    <div>
+      <p style="font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px">Pilih konselor</p>
+      <div class="konselor-card active" onclick="selectKonselor(this,'Kak Ratna A.','Mahasiswa Psikologi UI · Konselor aktif','RA')"><div class="k-header"><div class="k-avatar" style="background:#FDE9F3;color:#C94F7C">RA</div><div class="k-info"><h4>Kak Ratna A.</h4><div class="role">Mhs. Psikologi Univ. Indonesia</div></div></div><div class="k-status online"><div class="k-status-dot"></div>Online sekarang</div><p class="k-desc">Spesialisasi: trauma recovery, hubungan toxic, kekerasan domestik. 50+ klien didampingi.</p><div class="k-tags"><span class="k-tag">Trauma</span><span class="k-tag">KDRT</span><span class="k-tag">Hubungan toxic</span></div></div>
+      <div class="konselor-card" onclick="selectKonselor(this,'Kak Dina M.','Konselor Komunitas Banten · Konselor aktif','DM')"><div class="k-header"><div class="k-avatar" style="background:#E6F1FB;color:#185FA5">DM</div><div class="k-info"><h4>Kak Dina M.</h4><div class="role">Konselor Komunitas Banten</div></div></div><div class="k-status online"><div class="k-status-dot"></div>Online sekarang</div><p class="k-desc">Spesialisasi: hak hukum perempuan, pelaporan kasus, dan pendampingan ke instansi resmi.</p><div class="k-tags"><span class="k-tag">Hak hukum</span><span class="k-tag">Pelaporan</span><span class="k-tag">Advokasi</span></div></div>
+      <div class="konselor-card" onclick="selectKonselor(this,'Kak Siti L.','Mhs. Psikologi UGM · Sedang dalam sesi','SL')"><div class="k-header"><div class="k-avatar" style="background:#FAEEDA;color:#BA7517">SL</div><div class="k-info"><h4>Kak Siti L.</h4><div class="role">Mhs. Psikologi UGM</div></div></div><div class="k-status busy"><div class="k-status-dot"></div>Sedang dalam sesi</div><p class="k-desc">Spesialisasi: self-esteem, pemulihan psikologis, dan mendampingi perempuan muda.</p><div class="k-tags"><span class="k-tag">Self-esteem</span><span class="k-tag">Pemulihan</span></div></div>
+    </div>
+    <div>
+      <div class="chat-panel">
+        <div class="chat-panel-header">
+          <div class="chat-konselor-info"><div class="k-avatar" style="width:40px;height:40px;background:#FDE9F3;color:#C94F7C;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500" id="chat-avatar">RA</div><div><h4 id="chat-name">Kak Ratna A.</h4><span id="chat-role">Mahasiswa Psikologi UI · Konselor aktif</span></div></div>
+          <div style="display:flex;gap:8px"><button class="chat-action-btn">ℹ️</button><button class="chat-action-btn" onclick="openModal('modal-call')" title="Laporkan ke pihak berwenang">🚨</button></div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg-wrap"><div class="msg-avatar-chat">RA</div><div><div class="msg-bubble konselor">Halo, saya Ratna. Sesi kita ini aman dan bersifat rahasia. Bagaimana perasaanmu hari ini? 💜</div><div class="msg-time">14:02</div></div></div>
+          <div class="msg-wrap user"><div class="msg-avatar-chat" style="background:var(--rose);color:#fff">Kamu</div><div><div class="msg-bubble user">Saya merasa takut dan bingung harus lapor ke siapa...</div><div class="msg-time" style="text-align:right">14:04</div></div></div>
+          <div class="msg-wrap"><div class="msg-avatar-chat">RA</div><div><div class="msg-bubble konselor">Kamu sudah melakukan hal yang sangat berani. Ayo kita bicarakan langkah-langkah yang bisa kita ambil bersama-sama. 🌸</div><div class="msg-time">14:05</div></div></div>
+        </div>
+        <div class="chat-input-area"><input type="text" id="chat-input" placeholder="Ketik pesanmu di sini..." onkeypress="if(event.key==='Enter')sendMsg()"><button class="send-btn" onclick="sendMsg()">→</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="laporkan-resmi">
+    <div class="laporkan-resmi-left">
+      <h3>Perlu dilaporkan ke pihak <em>berwenang?</em></h3>
+      <p>Jika kasusmu membutuhkan tindak lanjut hukum, konselor kami akan membantumu. Hubungi hotline nasional <strong style="color:var(--rose-light)">129</strong> untuk bantuan darurat 24 jam.</p>
+    </div>
+    <div class="actions">
+      <button class="btn-danger" onclick="openModal('modal-call')">🚨 Hubungi Hotline 129</button>
+      <button class="btn-outline-light" onclick="openModal('modal-call')">Lihat Semua Kontak</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><div class="logo">Empow<span>Her</span>.id</div><p>Ruang aman untuk perempuan Indonesia. Edukasi, dukungan, dan konseling yang kamu butuhkan.</p><div class="tagline-footer">"You are heard. You are safe. You are not alone."</div></div>
+    <div class="footer-col"><h5>Layanan</h5><a onclick="showPage('edukasi')">Edukasi</a><a onclick="showPage('forum')">Forum Anonim</a><a onclick="showPage('konseling')">Live Chat</a><a onclick="showPage('konseling')">Konseling 1-on-1</a><a onclick="showPage('edukasi')">Workshop</a></div>
+    <div class="footer-col"><h5>Tentang</h5><a>Tentang Kami</a><a>Misi</a><a>Tim Konselor</a><a>Mitra</a><a>Karir</a></div>
+    <div class="footer-col"><h5>Bantuan</h5><a>Pusat Bantuan</a><a>Kebijakan Privasi</a><a>Syarat &amp; Ketentuan</a><a onclick="openModal('modal-call')">Hotline 129</a><a>Kontak Kami</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 EmpowHer.id — Hak cipta dilindungi.</span><span class="heart">Dibuat dengan <span>♥</span> untuk perempuan Indonesia</span></div>
+</footer>
+
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const n=document.getElementById('nav-'+name);if(n)n.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')}));
+function setFilter(btn,filter){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function toggleLike(btn){btn.classList.toggle('liked')}
+function toggleComments(btn){const cs=btn.closest('.forum-post').querySelector('.comments-section');cs.style.display=cs.style.display==='none'?'block':'none'}
+function selectKonselor(card,name,role,init){
+  document.querySelectorAll('.konselor-card').forEach(c=>c.classList.remove('active'));card.classList.add('active');
+  document.getElementById('chat-name').textContent=name;
+  document.getElementById('chat-role').textContent=role;
+  document.getElementById('chat-avatar').textContent=init;
+  document.getElementById('chat-messages').innerHTML=`<div class="msg-wrap"><div class="msg-avatar-chat">${init}</div><div><div class="msg-bubble konselor">Halo! Saya ${name.replace('Kak ','')}. Sesi kita aman dan rahasia. Ceritakan apa yang sedang kamu rasakan. 💜</div><div class="msg-time">Baru saja</div></div></div>`;
+}
+function sendMsg(){
+  const input=document.getElementById('chat-input');const text=input.value.trim();if(!text)return;
+  const msgs=document.getElementById('chat-messages');
+  const now=new Date();const time=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+  msgs.innerHTML+=`<div class="msg-wrap user"><div class="msg-avatar-chat" style="background:var(--rose);color:#fff">Kamu</div><div><div class="msg-bubble user">${text}</div><div class="msg-time" style="text-align:right">${time}</div></div></div>`;
+  input.value='';msgs.scrollTop=msgs.scrollHeight;
+  const replies=['Terima kasih sudah mau berbagi. Saya mendengarmu. 💜','Saya memahami perasaanmu. Mari kita bicarakan langkah selanjutnya.','Kamu tidak sendirian. Kami di sini bersamamu. 🌸','Itu pasti sangat berat. Boleh ceritakan lebih lanjut?','Kamu sudah berani sekali membuka diri. Kami di sini sepenuhnya untukmu. 💜'];
+  const init=document.getElementById('chat-avatar').textContent;
+  setTimeout(()=>{msgs.innerHTML+=`<div class="msg-wrap"><div class="msg-avatar-chat">${init}</div><div><div class="msg-bubble konselor">${replies[Math.floor(Math.random()*replies.length)]}</div><div class="msg-time">${time}</div></div></div>`;msgs.scrollTop=msgs.scrollHeight;},1200);
+}
+
+// KUIS
+const quizData=[
+  {q:'Mana yang BUKAN termasuk bentuk kekerasan terhadap perempuan?',opts:['Merendahkan dan mengancam secara verbal','Mengontrol keuangan pasangan tanpa izin','Memberikan pujian tulus kepada pasangan','Memaksa hubungan seksual tanpa persetujuan'],ans:2,info:'Memberikan pujian tulus adalah tanda kasih sayang yang sehat. Kekerasan hadir dalam bentuk fisik, psikologis, seksual, maupun ekonomi.'},
+  {q:'Apa yang dimaksud dengan "consent" atau persetujuan dalam hubungan?',opts:['Setuju karena takut akan konsekuensi','Persetujuan yang diberikan secara sadar, bebas, dan dapat dicabut kapan saja','Diam berarti setuju','Setuju satu kali berarti setuju selamanya'],ans:1,info:'Consent harus diberikan secara aktif, sadar, dan tanpa paksaan. Diam tidak berarti setuju, dan persetujuan bisa dicabut kapan saja.'},
+  {q:'Bagaimana cara terbaik mencegah kekerasan dalam hubungan?',opts:['Menghindari semua hubungan romantis','Memahami tanda-tanda awal hubungan tidak sehat dan berani berbicara','Mematuhi semua keinginan pasangan agar tidak konflik','Menyembunyikan masalah dari keluarga dan teman'],ans:1,info:'Kunci pencegahan adalah mengenali tanda bahaya (red flags) sejak dini dan memiliki komunikasi terbuka dengan orang-orang tepercaya di sekitarmu.'},
+  {q:'Jika temanmu mengalami kekerasan, apa tindakan pertama yang tepat?',opts:['Menyuruhnya langsung meninggalkan pelaku','Mendengarkan tanpa menghakimi dan menawarkan dukungan','Melaporkannya ke polisi tanpa sepengetahuannya','Menyalahkan temanmu atas situasi yang dialami'],ans:1,info:'Mendengarkan tanpa menghakimi adalah langkah pertama yang paling penting. Korban perlu merasa dipercaya dan didukung sebelum siap mengambil tindakan.'},
+  {q:'Nomor hotline nasional yang bisa dihubungi korban kekerasan di Indonesia adalah...',opts:['112 (Darurat Nasional)','110 (Polisi)','129 (SAPA — Kemensos RI)','119 (Ambulans)'],ans:2,info:'Hotline 129 adalah layanan SAPA (Sahabat Perempuan dan Anak) dari Kementerian Sosial RI, tersedia 24 jam, gratis, dan rahasia untuk korban kekerasan.'},
+  {q:'Apa yang sebaiknya dilakukan jika kamu sedang dalam situasi berbahaya?',opts:['Diam dan berharap situasi membaik sendiri','Langsung konfrontasi pelaku sendirian','Cari tempat aman, hubungi orang tepercaya atau hotline 129','Memposting situasimu di media sosial sebagai langkah pertama'],ans:2,info:'Prioritas utama adalah keselamatanmu. Cari tempat aman terlebih dahulu, kemudian hubungi orang tepercaya atau hotline 129 untuk mendapat bantuan profesional.'},
+];
+let quizIdx=0,quizScore=0,quizAnswered=false;
+function startKuis(){quizIdx=0;quizScore=0;quizAnswered=false;openModal('modal-kuis');renderKuis()}
+function renderKuis(){
+  const area=document.getElementById('quiz-area');
+  const fill=document.getElementById('quiz-fill');
+  const num=document.getElementById('quiz-num');
+  fill.style.width=(quizIdx/quizData.length*100)+'%';
+  num.textContent=quizIdx+' / '+quizData.length;
+  if(quizIdx>=quizData.length){
+    const pct=Math.round(quizScore/quizData.length*100);
+    let msg='',emoji='';
+    if(pct>=80){msg='Luar biasa! Pemahaman kamu tentang kekerasan terhadap perempuan sangat baik. Terus sebarkan pengetahuan ini!';emoji='🌟'}
+    else if(pct>=50){msg='Bagus! Kamu sudah punya dasar yang baik. Pelajari lebih lanjut artikel dan video di halaman edukasi kami.';emoji='💪'}
+    else{msg='Tidak apa-apa! Ini adalah langkah awal yang penting. Baca artikel dan tonton video edukasi kami untuk belajar lebih banyak.';emoji='📚'}
+    area.innerHTML=`<div class="quiz-result"><div class="score">${quizScore}/${quizData.length}</div><div style="font-size:48px;margin-bottom:12px">${emoji}</div><h3>Skor kamu: ${pct}%</h3><p>${msg}</p><div style="display:flex;gap:12px;justify-content:center"><button class="btn-primary" onclick="startKuis()">Ulangi Kuis</button><button class="btn-ghost" onclick="closeModal('modal-kuis')">Tutup</button></div></div>`;
+    fill.style.width='100%';num.textContent='6 / 6';return;
+  }
+  const q=quizData[quizIdx];quizAnswered=false;
+  area.innerHTML=`<div class="quiz-question">${q.q}</div><div class="quiz-options">${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerKuis(${i})">${o}</button>`).join('')}</div><div class="quiz-feedback" id="quiz-fb"></div><div class="quiz-nav"><span style="font-size:13px;color:var(--muted)">Pertanyaan ${quizIdx+1} dari ${quizData.length}</span><button class="btn-primary" id="next-btn" onclick="nextKuis()" style="display:none;font-size:13px;padding:10px 24px">Lanjut →</button></div>`;
+}
+function answerKuis(i){
+  if(quizAnswered)return;quizAnswered=true;
+  const q=quizData[quizIdx];const opts=document.querySelectorAll('.quiz-opt');const fb=document.getElementById('quiz-fb');
+  opts.forEach((o,idx)=>{o.disabled=true;if(idx===q.ans)o.classList.add('correct');else if(idx===i&&i!==q.ans)o.classList.add('wrong')});
+  if(i===q.ans){quizScore++;fb.className='quiz-feedback show ok';fb.textContent='✅ Benar! '+q.info}
+  else{fb.className='quiz-feedback show bad';fb.textContent='❌ Kurang tepat. '+q.info}
+  document.getElementById('next-btn').style.display='inline-block';
+}
+function nextKuis(){quizIdx++;renderKuis()}
+</script>
+</body>
+</html>
